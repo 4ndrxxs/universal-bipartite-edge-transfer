@@ -1,0 +1,92 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.08in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\title{Universal perfect edge transfer characterizes paths\\ in bipartite quantum walks}
+\author{}\date{}
+\hypersetup{pdftitle={Universal perfect edge transfer characterizes paths in bipartite quantum walks}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We characterize the finite connected simple bipartite graphs whose two-reflection walk has perfect state transfer between every ordered pair of edge states. They are exactly the paths. Universal transfer forces each vertex to have degree at most two even for a finite bipartite incidence structure with parallel edges and no isolated vertices. The proof combines an invariant of circulations with a reversal symmetry that restricts a periodic orbit to at most two leaf states. For an individual transfer we give a necessary two-edge separation condition and a criterion for reverse transfer using the rational minimal polynomial at the source edge. The results are formalized in Lean.
+\end{abstract}
+\section{Walk and results}
+Let \(E\) be a nonempty finite set with two surjections \(x:E\to X\) and \(y:E\to Y\) to finite endpoint sets. These maps define the two ends of each edge of a bipartite multigraph. If the map \(e\mapsto(x(e),y(e))\) is injective the graph is simple. Isolated vertices can be discarded. For either endpoint map \(s=x,y\), let \(B_s(e)\) be the fiber containing \(e\). The reflection associated with \(s\) acts on \(\C^{E}\) by
+\[
+        (R_s v)_e=\frac{2}{|B_s(e)|}\sum_{f\in B_s(e)} v_f-v_e .
+\]
+We use \(U=R_xR_y\). Write \(e_a\) for the coordinate vector at \(a\). Transfer from \(a\) to \(b\) means \(U^t e_a=z e_b\) for some \(t\in\Z_{\ge0}\) and complex \(z\) of modulus one. Universal transfer requires this for every ordered pair.
+\begin{theorem}\label{classification}
+In a finite connected simple bipartite graph with at least one edge, the walk has universal perfect edge transfer if and only if the graph is a path. More generally, in any incidence structure as above, universal transfer forces all vertex degrees to be at most two and the one-step operator to permute the edge coordinates in a single cycle.
+\end{theorem}
+Chen, Godsil, Sobchuk and Zhan exhibited universal transfer on paths \cite{cgsz}. Chen asked whether a bipartite walk could exhibit universal perfect transfer with a one-step matrix that is not a permutation \cite[p.~44]{chen}. Theorem~\ref{classification} gives the converse and identifies the graphs. The states here are the standard basis vectors of the edge space and time is discrete.
+
+\section{Circulations and leaves}
+A reflection preserves the coordinate sum on each fiber, hence \(U\) preserves the total coordinate sum. Both \(e_a\) and \(e_b\) have coordinate sum one. Therefore every transfer has phase \(z=1\).
+\begin{lemma}\label{circ}
+For every vector \(c\) whose coordinates sum to zero on each \(x\)-fiber and each \(y\)-fiber, a transfer \(a\to b\) implies \(c_a=c_b\). Universal transfer implies \(|E|\le |X|+|Y|-1\).
+\end{lemma}
+\begin{proof}
+Pair \(c\) and \(v\) by \(\ell_c(v)=\sum_{e\in E}c_e v_e\). On each fiber the mean term in the reflection contributes zero to this pairing. Thus \(\ell_c(R_sv)=-\ell_c(v)\) for \(s=x,y\), and \(\ell_c\) is invariant under \(U\). Apply it to \(U^te_a=e_b\).
+
+Let \(A:\C^E\to\C^X\oplus\C^Y\) take fiber sums on both sides. Under universal transfer the preceding argument makes every \(c\in\ker A\) constant, and any nonempty fiber sum forces that constant to be zero. The image of \(A\) lies in the hyperplane on which the two total sums agree. Injectivity gives the bound.
+\end{proof}
+\begin{lemma}\label{leaves}
+If the walk has universal transfer, there are at most two vertices of degree one.
+\end{lemma}
+\begin{proof}
+Use two labeled copies of \(\C^E\) marking the next reflection. Put
+\[
+ C(s,v)=(s,R_s v),\qquad S(s,v)=(\bar s,v),\qquad D=SC,
+\]
+where \(s\) is \(x\) or \(y\) and \(\bar s\) is the other label. Both \(S,C\) are involutions, so \(CDC=D^{-1}\). Two half steps on the \(y\)-labeled copy act as \(U\).
+
+Mark a leaf with edge \(a\) on side \(s\) by \(w=(s,e_a)\). The mark is fixed by \(C\). Every marked state lies in the same periodic \(D\)-orbit as every other marked state. Indeed every \(y\)-labeled coordinate vector is reachable from each other by even powers of \(D\). Their common orbit is periodic: for distinct edge states concatenate transfers in opposite directions; if there is a single edge then \(U=I\). For an \(x\)-leaf the half step sends its mark to \((y,e_a)\), since the reflection fixes its coordinate. Invertibility puts that mark on the same orbit.
+
+If there are no marks there is nothing to prove. Otherwise take a mark \(w\) on this orbit of least positive period \(p\). When \(D^j w\) is also fixed by \(C\), the reversal identity gives
+\[
+        D^j w=CD^j w=D^{-j}Cw=D^{-j}w .
+\]
+Hence \(2j\equiv0\pmod p\). There are at most two such residues, and distinct leaves define distinct marks even if they are the ends of a single edge.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{classification}]
+Writing \(V=X\sqcup Y\), Lemma~\ref{circ} gives
+\(\sum_{v\in V}(\deg v-2)=2|E|-2|V|\le-2\).
+All degrees are positive. If any degree is at least three, Lemma~\ref{leaves} bounds the negative contribution by two, so the sum is at least \(-1\), a contradiction. Thus every reflection fixes singleton fibers and interchanges the members of fibers of size two. The walk permutes the edge coordinates. Under universal transfer this permutation is transitive.
+
+In a connected simple graph the edge bound and connectedness give \(|E|=|V|-1\), so the graph is a tree. A finite nonempty tree of maximum degree two with at least one edge is a path. For the converse let \(\sigma_x,\sigma_y\) be the two involutions on the edge set of a path. Their generated group acts transitively since consecutive edges are interchanged by one of them. A leaf edge \(a\) is fixed by at least one involution \(\sigma\). Each involution conjugates \(U=\sigma_x\sigma_y\) to \(U^{-1}\). Thus the \(U\)-orbit of \(a\) is stable under \(\sigma\), and then under both involutions since the second lies in \(\langle U,\sigma\rangle\). The orbit is all of \(E\).
+\end{proof}
+
+\section{Restrictions on transfer between two edges}
+The circulation argument still constrains one pair even when universal transfer fails.
+\begin{theorem}\label{cut}
+Suppose there is perfect transfer from \(a\) to \(b\), where \(a\ne b\). After the two edges are removed, the endpoints of \(a\) lie in distinct connected components, as do the endpoints of \(b\). In particular a finite bipartite graph that stays connected after deleting any two edges has no perfect transfer between distinct edge states.
+\end{theorem}
+\begin{proof}
+Orient each edge from \(X\) to \(Y\). If a path between the endpoints of \(a\) survives the deletion, it carries a signed unit flow with the same boundary as \(a\), and zero on \(a,b\). Subtract this flow from the unit flow on \(a\) to obtain a circulation \(c\) with \(c_a=1\) and \(c_b=0\). Its vanishing boundary is equivalent to vanishing fiber sums on both sides. This contradicts Lemma~\ref{circ}. Interchanging \(a,b\) in this circulation argument gives the other separation using the same equality \(c_a=c_b\).
+\end{proof}
+
+Let \(\mu_a(T)\in\Q[T]\) be the monic polynomial of smallest degree such that \(\mu_a(U)e_a=0\). It is determined by the first linear dependence among the rational vectors \(e_a,Ue_a,\ldots\), since both reflections are rational.
+\begin{theorem}\label{reverse}
+Assume there is perfect transfer from \(a\) to \(b\), with \(a\ne b\). There is perfect transfer from \(b\) to \(a\) if and only if \(\mu_a\in\Z[T]\).
+\end{theorem}
+\begin{proof}
+Existence in both directions gives a positive \(s\) with \(U^s e_a=e_a\). Then \(\mu_a\) is a monic factor of \(T^s-1\) over \(\Q\). By Gauss's lemma it has integer coefficients. Conversely suppose \(\mu_a\) has integer coefficients and degree \(d\). Its monic recurrence expresses every \(U^j e_a\) as an integer linear combination of \(e_a,\ldots,U^{d-1}e_a\). These vectors have a common denominator \(M>0\). Every orbit vector therefore lies on the lattice \(M^{-1}\Z^E\). It has Euclidean norm one, since \(U\) is orthogonal. Only finitely many points on this lattice have norm one, and \(U\) is injective. The orbit is periodic. A forward hit on a periodic orbit has a reverse hit.
+\end{proof}
+Theorem~\ref{reverse} gives an exact arithmetic test for the reverse-transfer question raised in \cite{cgsz}. Kannan and Lipton's orbit algorithm applies more generally to reachability for rational matrices \cite{kl}. The cut condition applies at every transfer time. Graphs of minimum degree three can have a two-edge cut, so the minimum-degree version of the existence question extends beyond Theorem~\ref{cut}.
+
+\section*{Verification and source}
+The Lean modules \texttt{UniversalBipartiteWalk}, \texttt{EdgeCutWalk} and \texttt{EdgeTransferDecision} establish the three results. Their sources and a build guide accompany the manuscript. The file for the classification states the conclusion as graph isomorphism with a path and accepts a complex phase in the definition of transfer. AI tools assisted the proof development and manuscript preparation.
+
+\begin{thebibliography}{9}
+\bibitem{chen} Q. Chen, \emph{Bipartite Quantum Walks and the Hamiltonian}, Ph.D. thesis, University of Waterloo, 2023, p.~44. \href{https://uwspace.uwaterloo.ca/items/3da2dec4-0bfe-417a-a30d-1660390f8815}{University repository}.
+\bibitem{cgsz} Q. Chen, C. Godsil, M. Sobchuk and H. Zhan, Hamiltonians of bipartite walks, \emph{Electron. J. Combin.} (2024). \href{https://doi.org/10.37236/12040}{doi:10.37236/12040}.
+\bibitem{kl} R. Kannan and R.~J. Lipton, Polynomial-time algorithm for the orbit problem, \emph{J. ACM} \textbf{33} (1986), 808--821. \href{https://doi.org/10.1145/6490.6496}{doi:10.1145/6490.6496}.
+\end{thebibliography}
+\end{document}

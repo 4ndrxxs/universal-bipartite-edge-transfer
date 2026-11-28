@@ -26,6 +26,12 @@ Chen, Godsil, Sobchuk and Zhan already computed the single cycle on a path (Theo
 
 A public GitHub search on 28 November 2026 located this same classification proof in the project’s earlier archive. [Archived Lean source](https://github.com/4ndrxxs/formal-combinatorics/blob/1024b8d59eca29300691c87cb92c1c1fa51940c6/physics/UniversalBipartiteWalk.lean)
 
+## English manuscript
+
+The manuscript proves the path classification for connected graphs with universal edge transfer. The existence question for transfer between a single pair at minimum degree three has a separate answer. [Single-pair result](https://github.com/4ndrxxs/bipartite-edge-transfer-minimum-degree)
+
+[Read the manuscript (PDF)](paper/main.pdf) · [LaTeX source](paper/edge-transfer.tex)
+
 ## Check the proof
 
 From the repository root, with Lean and mathlib pinned to v4.36.0, run
